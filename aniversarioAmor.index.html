@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Feliz 18 anos, amor 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(#ffe6f0, #ffffff);
+  text-align: center;
+  color: #d63384;
+  overflow-x: hidden;
+}
+
+/* Container */
+.container {
+  padding: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Títulos */
+h1 {
+  font-size: 3em;
+}
+
+h2 {
+  font-weight: normal;
+}
+
+/* Cartão */
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 600px;
+  margin: 20px auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Flores */
+.flowers {
+  font-size: 2em;
+  margin: 15px 0;
+}
+
+/* Mensagem */
+.message {
+  font-size: 1.2em;
+  line-height: 1.6;
+}
+
+/* Botão */
+button {
+  background: #ff4d88;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 1em;
+}
+
+button:hover {
+  background: #e6005c;
+}
+
+/* Mensagem secreta */
+.hidden {
+  display: none;
+  margin-top: 20px;
+  font-size: 1.1em;
+}
+
+/* Fotos */
+.gallery img {
+  width: 150px;
+  border-radius: 15px;
+  margin: 10px;
+}
+
+/* Corações caindo */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: #ff4d6d;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* Flores flutuando */
+.flower {
+  position: fixed;
+  bottom: -20px;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  to { transform: translateY(-110vh); }
+}
+
+/* Fogos */
+.firework {
+  position: fixed;
+  font-size: 25px;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { opacity: 1; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(2); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Música -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+  <h1>Feliz 18 anos, amor 💕</h1>
+  <h2>Hoje é todo seu ✨</h2>
+
+  <div class="card">
+    <div class="flowers">🌸🌷🌹🌺</div>
+
+    <p class="message">
+      Hoje você completa <strong>18 anos</strong>… 💖<br><br>
+      Amor, esse é um momento único, uma nova fase cheia de sonhos,
+      liberdade e caminhos lindos para viver.<br><br>
+      Que sua vida seja sempre iluminada, cheia de felicidade,
+      conquistas e muito amor.
+    </p>
+
+    <div class="flowers">🌸🌷🌹🌺</div>
+
+    <p class="message">
+      Você é uma pessoa incrível, especial e única ✨<br>
+      Eu sou muito feliz por ter você na minha vida 💕
+    </p>
+
+    <button onclick="mostrarMensagem()">Clique para uma surpresa 💌</button>
+
+    <div id="mensagemSecreta" class="hidden">
+        Ganhou um vale, sou todo seu para SEMPRE
+        Eu te amo muito, amor ❤️<br>
+      Que esse seja só o começo dos melhores anos da sua vida ✨
+    </div>
+
+  </div>
+
+  <!-- Galeria -->
+  <div class="card">
+    <h2>Nossos momentos 📸</h2>
+    <div class="gallery">
+      <!-- Troque pelas suas fotos -->
+      <img src="foto.jpg.png">
+      <img src="formatura.png">
+      <img src="praia.png">
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+/* Mensagem secreta + fogos */
+function mostrarMensagem() {
+  document.getElementById("mensagemSecreta").style.display = "block";
+
+  for (let i = 0; i < 20; i++) {
+    let fw = document.createElement("div");
+    fw.className = "firework";
+    fw.innerHTML = "✨";
+    fw.style.left = Math.random() * 100 + "vw";
+    fw.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(fw);
+
+    setTimeout(() => fw.remove(), 1000);
+  }
+}
+
+/* Corações */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}, 300);
+
+/* Flores */
+setInterval(() => {
+  let flower = document.createElement("div");
+  flower.className = "flower";
+  flower.innerHTML = "🌸";
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.animationDuration = (4 + Math.random() * 6) + "s";
+  document.body.appendChild(flower);
+
+  setTimeout(() => flower.remove(), 10000);
+}, 500);
+
+</script>
+
+</body>
+</html>
